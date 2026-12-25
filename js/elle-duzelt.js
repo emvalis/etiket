@@ -9,7 +9,7 @@ async function editLabel(dev,idx){
   ${canv?`<div class="seg2" id="etb" style="margin:8px 0 4px"><button data-tb="q"${tab==='q'?' class="on"':''}>Yevmiye · Yıl</button><button data-tb="cv"${tab==='cv'?' class="on"':''}>Serbest tuval</button></div>`:''}
   <div class="ep" data-ep="q"${tab==='q'?'':' hidden'}>
     <p class="dm" style="margin-bottom:6px">Sadece yevmiye ve yılı yazın. Müdürlük otomatik gelir; boş bıraktığınız alan otomatik değeri kullanır.</p>
-    <div class="vbox" style="margin:8px 0 12px"><span class="vcap">${post?(S.pt==='basili'?'ETİKET · BASKILI':'ETİKET · BASKISIZ'):'A4 ETİKET'}</span><div id="evh" style="margin:28px 12px 14px;position:relative;background:#fff"></div></div>
+    <div class="vbox" style="margin:8px 0 12px"><span class="vcap">${post?(S.pt==='basili'?'ETİKET · BASKILI':'ETİKET · BASKISIZ'):'A4 ETİKET'}</span><div id="evh"></div></div>
     <div class="g2"><label class="fl">Yevmiye<input id="e-t1" type="text" maxlength="40" placeholder="${esc(au[1]||'yazın…')}" value="${esc(cur.t1||'')}" autocomplete="off"></label><label class="fl">Yıl / tarih<input id="e-t2" type="text" maxlength="40" placeholder="${esc(au[2]||'yazın…')}" value="${esc(cur.t2||'')}" autocomplete="off"></label></div>
   </div>
   ${canv?`<div class="ep" data-ep="cv"${tab==='cv'?'':' hidden'}><div id="cvtb"></div><div id="cvh" class="cvhost"></div><div class="cvfoot"><span class="asv">✓ Değişiklikler otomatik kaydedilir</span><span class="cvkeys">Tıkla = seç · seçiliyken tekrar tıkla / çift tıkla = yaz · Ctrl+Enter = yazmayı bitir · Boşluk+sürükle = kaydır · Ctrl+tekerlek = yakınlaştır · mavi yazı = otomatik alan</span><span class="cvinfo" id="cvpos"></span><button type="button" class="cb" id="cvAll" data-nosnd>Bu tuvali tüm elle etiketlere uygula</button></div></div>`:''}
@@ -23,7 +23,7 @@ async function editLabel(dev,idx){
     else{el=document.createElement('div');el.style.cssText='display:grid;grid-template-columns:var(--lw);grid-template-rows:var(--lh)';const c=document.createElement('div');c.className='lc filled';c.innerHTML=cellInner(it,o,true);el.appendChild(c);w=CFG.labelW*MM;h=CFG.labelH*MM}
     const sc=host.clientWidth/w;el.style.transformOrigin='0 0';el.style.transform=`scale(${sc})`;host.style.height=h*sc+'px';host.appendChild(el);
   }
-  dlg.classList.add(canv?'wide2':'wide3');dlg.oninput=()=>{refresh();sv()};dlg.onkeydown=e=>{if(e.key==='Enter'&&e.target.id&&/^e-t[12]$/.test(e.target.id)){e.preventDefault();$('#dlg .dx').click()}};
+  dlg.classList.add('wide3');dlg.oninput=()=>{refresh();sv()};dlg.onkeydown=e=>{if(e.key==='Enter'&&e.target.id&&/^e-t[12]$/.test(e.target.id)){e.preventDefault();$('#dlg .dx').click()}};
   const pr=ask(html);
   const setFull=on=>{dlg.classList.toggle('full',on);$('#mo').classList.toggle('full',on)};
   if(canv){
@@ -32,6 +32,6 @@ async function editLabel(dev,idx){
     $('#etb').onclick=e=>{const b=e.target.closest('button[data-tb]');if(!b)return;tab=b.dataset.tb;document.querySelectorAll('#etb button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('#dlg .ep').forEach(x=>x.hidden=x.dataset.ep!==tab);setFull(tab==='cv');if(tab==='cv')ed.layout();else refresh();sv()};
     $('#cvAll').onclick=()=>{const g=ed.get();if(!g.length){toast('Tuval boş','err');return}let n=0;ITEMS.forEach((x,k)=>{if(x.k==='blank'){const q=Object.assign({},S.ov[key[0]+k]||{},{cv:JSON.parse(JSON.stringify(g))});delete q.q;S.ov[key[0]+k]=q;n++}});render();toast(`${n} etikete uygulandı`,'ok');SND.ok()};
   }
-  refresh();const f=$('#e-t1');if(f&&tab==='q')f.focus();
+  refresh();const f=$('#e-t1');if(f&&tab==='q'){f.focus({preventScroll:true});dlg.scrollTop=0}
   await pr;ed&&ed.flush();dlg.classList.remove('wide3','wide2','full');$('#mo').classList.remove('full');dlg.onkeydown=null;
 }

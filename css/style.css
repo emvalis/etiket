@@ -382,3 +382,5 @@ select.cb{width:auto;margin:0;padding:0 28px 0 10px}
   .dsw button{padding:6px 9px}
   header .btn{padding:8px 10px}
 }
+/* elle doldur: önizleme ekran yüksekliğine göre küçülür, başlık ve sekmeler görünür kalır */
+#evh{position:relative;background:#fff;margin:28px auto 12px;width:min(420px,calc(100% - 24px),max(220px,calc((100dvh - 410px)*1.7)))}
